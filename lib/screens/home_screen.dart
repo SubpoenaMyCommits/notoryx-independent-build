@@ -33,6 +33,7 @@ import 'server_screen.dart';
 import 'safety_screen.dart';
 import 'scheduled_screen.dart';
 import 'channel_mismatch_banner.dart';
+import 'mesh_health_strip.dart';
 
 /// A radio's chats and contacts. While the radio is being reconnected a
 /// banner says so and the stored chats stay readable.
@@ -194,6 +195,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           const AreaBanner(),
           if (_tab == 0)
             OwnStatusStrip(radioKey: key, radioName: widget.radioName),
+          if (_tab == 0) const MeshHealthStrip(),
           if (_tab == 0) const ScheduledStrip(),
           Expanded(
             child: switch (_tab) {
