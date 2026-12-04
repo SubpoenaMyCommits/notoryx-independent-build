@@ -57,10 +57,7 @@ class GettingStartedController extends AsyncNotifier<GettingStarted> {
 Set<StartStep> parseStartSteps(String? stored) {
   if (stored == null || stored.isEmpty) return <StartStep>{};
   final byName = {for (final s in StartStep.values) s.name: s};
-  return {
-    for (final name in stored.split(','))
-      if (byName[name.trim()] case final step?) step,
-  };
+  return {for (final name in stored.split(',')) ?byName[name.trim()]};
 }
 
 /// Every step that is done: the ticked ones, plus [StartStep.connect] once
